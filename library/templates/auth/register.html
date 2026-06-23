@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}新會員註冊 - 圖書館管理系統{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg">
+                <!-- 卡片頭部 -->
+                <div class="card-header bg-primary text-white py-4">
+                    <div class="text-center">
+                        <h2 class="card-title mb-0">
+                            <i class="fas fa-user-plus"></i> 新會員註冊
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- 卡片主體 -->
+                <div class="card-body p-4">
+                    <!-- 錯誤和成功訊息 -->
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                <i class="fas fa-{{ message.tags|default:'info' }}-circle"></i>
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- 表單 -->
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Global non-field errors (e.g., password mismatch) -->
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger" role="alert">
+                                <ul class="mb-0">
+                                    {% for err in form.non_field_errors %}
+                                        <li>{{ err }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endif %}
+
+                        <!-- 用戶名 -->
+                        <div class="mb-3">
+                            <label for="{{ form.username.id_for_label }}" class="form-label fw-bold">
+                                <i class="fas fa-user"></i> 用戶名
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                                id="{{ form.username.id_for_label }}"
+                                name="username"
+                                value="{{ form.username.value|default:'' }}"
+                                placeholder="請輸入用戶名（3-30字符）"
+                                required
+                            >
+                            {% if form.username.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.username.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}<br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted d-block mt-1">
+                                只能含字母、數字和下劃線
+                            </small>
+                        </div>
+
+                        <!-- 郵箱 -->
+                        <div class="mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label fw-bold">
+                                <i class="fas fa-envelope"></i> 電子郵件
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input 
+                                type="email" 
+                                class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                                id="{{ form.email.id_for_label }}"
+                                name="email"
+                                value="{{ form.email.value|default:'' }}"
+                                placeholder="请輸入有效的電子郵件"
+                                required
+                            >
+                            {% if form.email.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.email.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}<br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- 密碼 -->
+                        <div class="mb-3">
+                            <label for="{{ form.password1.id_for_label }}" class="form-label fw-bold">
+                                <i class="fas fa-lock"></i> 密碼
+                                <span class="text-danger">*</span>
+                            </label>
+                            <div class="password-input-group">
+                                <input 
+                                    type="password" 
+                                    class="form-control {% if form.password1.errors %}is-invalid{% endif %}"
+                                    id="{{ form.password1.id_for_label }}"
+                                    name="password1"
+                                    placeholder="請設定安全密碼（最少8個字符）"
+                                    required
+                                >
+                                <button class="btn-toggle-password" type="button" data-target="#{{ form.password1.id_for_label }}" aria-label="切換密碼顯示">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            {% if form.password1.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.password1.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}<br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted d-block mt-1">
+                                密碼需至少8個字符，並包含大小寫字母、數字和特殊符號
+                            </small>
+                        </div>
+
+                        <!-- 確認密碼 -->
+                        <div class="mb-3">
+                            <label for="{{ form.password2.id_for_label }}" class="form-label fw-bold">
+                                <i class="fas fa-lock-open"></i> 確認密碼
+                                <span class="text-danger">*</span>
+                            </label>
+                            <div class="password-input-group">
+                                <input 
+                                    type="password" 
+                                    class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+                                    id="{{ form.password2.id_for_label }}"
+                                    name="password2"
+                                    placeholder="再次輸入密碼確認"
+                                    required
+                                >
+                                <button class="btn-toggle-password" type="button" data-target="#{{ form.password2.id_for_label }}" aria-label="切換密碼顯示">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            {% if form.password2.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.password2.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}<br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- 姓名欄 -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.first_name.id_for_label }}" class="form-label fw-bold">
+                                    <i class="fas fa-id-card"></i> 名字
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control"
+                                    id="{{ form.first_name.id_for_label }}"
+                                    name="first_name"
+                                    value="{{ form.first_name.value|default:'' }}"
+                                    placeholder="名字"
+                                >
+                                {% if form.first_name.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.first_name.errors %}
+                                            <i class="fas fa-exclamation-circle"></i> {{ error }}<br>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.last_name.id_for_label }}" class="form-label fw-bold">
+                                    <i class="fas fa-id-card"></i> 姓氏
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control"
+                                    id="{{ form.last_name.id_for_label }}"
+                                    name="last_name"
+                                    value="{{ form.last_name.value|default:'' }}"
+                                    placeholder="姓氏"
+                                >
+                                {% if form.last_name.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.last_name.errors %}
+                                            <i class="fas fa-exclamation-circle"></i> {{ error }}<br>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- 電話 -->
+                        <div class="mb-3">
+                            <label for="{{ form.phone.id_for_label }}" class="form-label fw-bold">
+                                <i class="fas fa-phone"></i> 電話號碼
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input 
+                                type="tel" 
+                                class="form-control {% if form.phone.errors %}is-invalid{% endif %}"
+                                id="{{ form.phone.id_for_label }}"
+                                name="phone"
+                                value="{{ form.phone.value|default:'' }}"
+                                placeholder="請輸入有效的電話號碼"
+                                required
+                            >
+                            {% if form.phone.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.phone.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}<br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- 同意條款：綁定 form.agree_terms 並顯示欄位錯誤 -->
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input 
+                                    class="form-check-input {% if form.agree_terms.errors %}is-invalid{% endif %}"
+                                    type="checkbox"
+                                    id="{{ form.agree_terms.id_for_label }}"
+                                    name="{{ form.agree_terms.html_name }}"
+                                    {% if form.agree_terms.value %}checked{% endif %}
+                                    required
+                                >
+                                <label class="form-check-label" for="{{ form.agree_terms.id_for_label }}">
+                                    我已閱讀並同意 <a href="#" data-bs-toggle="modal" data-bs-target="#tosModal">服務條款</a> 與 <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">隱私政策</a> <span class="text-danger">*</span>
+                                </label>
+                            </div>
+                            {% if form.agree_terms.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.agree_terms.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}<br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- 通用表單錯誤 -->
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-triangle"></i> 註冊失敗：
+                                {% for error in form.non_field_errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <!-- 提交按鈕 -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                <i class="fas fa-user-check"></i> 完成註冊
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <!-- 登入連結 -->
+                    <div class="text-center">
+                        <p class="text-muted mb-0">
+                            已有帳號？
+                            <a href="{% url 'login' %}" class="text-decoration-none fw-bold">
+                                <i class="fas fa-sign-in-alt"></i> 立即登入
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部提示 -->
+            <div class="alert alert-info mt-4">
+                <i class="fas fa-info-circle"></i>
+                <strong>溫馨提示：</strong> 註冊成功後，請使用您的帳號登入系統。如有任何問題，請聯繫管理員。
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 0.75rem;
+    }
+
+    .form-label {
+        color: #28a745;
+    }
+
+    .form-control:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+
+    .btn-primary:hover {
+        background-color: #218838;
+        border-color: #218838;
+    }
+
+    .invalid-feedback {
+        color: #dc3545;
+        font-size: 0.875rem;
+    }
+
+    /* Password input group styling */
+    .password-input-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .password-input-group .form-control {
+        flex: 1;
+        padding-right: 45px;
+        border-radius: 0.375rem;
+    }
+
+    /* Password toggle button */
+    .btn-toggle-password {
+        position: absolute;
+        right: 12px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #6c757d;
+        font-size: 1.1rem;
+        padding: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.2s ease;
+        z-index: 10;
+    }
+
+    .btn-toggle-password:hover {
+        color: #1e3a8a;
+    }
+
+    .btn-toggle-password:focus {
+        outline: none;
+        color: #1e3a8a;
+    }
+
+    /* Icon transitions */
+    .btn-toggle-password i {
+        transition: opacity 0.2s ease;
+    }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Modals: 服務條款 / 隱私政策 -->
+<div class="modal fade" id="tosModal" tabindex="-1" aria-labelledby="tosModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tosModalLabel">圖書管理系統服務條款</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-start">
+                <ul class="ps-3">
+                    <li class="mb-2"><b>第一條（帳號保管）：</b>會員應妥善保管帳號與密碼，任何使用該帳號登入後之行為，均視為會員本人之行為。</li>
+                    <li class="mb-2"><b>第二條（借閱規則）：</b>會員借閱圖書應遵守本館之借閱期限與數量限制，若逾期未還，系統將依規定暫停其借閱權利。</li>
+                    <li class="mb-2"><b>第三條（違規處理）：</b>嚴禁任何惡意破壞系統、竊取他人資料之行為。違反規定者，系統管理員有權停權或刪除該會員帳號。</li>
+                    <li class="mb-2"><b>第四條（服務變更）：</b>本系統保有隨時修改或中斷服務之權利，修改時將於系統首頁公告。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="privacyModalLabel">圖書管理系統隱私政策</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-start">
+                <ul class="ps-3">
+                    <li class="mb-2"><b>第一條（資料蒐集）：</b>本系統僅蒐集提供圖書借閱服務所必要之個人資料（如姓名、電話、電子郵件）。</li>
+                    <li class="mb-2"><b>第二條（資料利用）：</b>所蒐集之個人資料僅用於圖書借閱通知、逾期催還及會員管理，絕不向第三人揭露或用於商業用途。</li>
+                    <li class="mb-2"><b>第三條（資料安全）：</b>本系統採用加密技術保護資料傳輸，並盡力維護資料庫之安全，防止未授權之存取。</li>
+                    <li class="mb-2"><b>第四條（用戶權利）：</b>會員可隨時透過系統修改個人資料，或聯絡管理員申請刪除帳號及相關個人隱私紀錄。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Password show/hide toggle for both password fields independently -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Get all password toggle buttons
+    const toggleButtons = document.querySelectorAll('.btn-toggle-password');
+    
+    toggleButtons.forEach(function(button) {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get the target input field ID from data-target attribute
+            const targetId = this.getAttribute('data-target');
+            const passwordInput = document.querySelector(targetId);
+            const icon = this.querySelector('i');
+            
+            if (!passwordInput || !icon) return;
+            
+            // Toggle password visibility
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+                this.classList.add('password-visible');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+                this.classList.remove('password-visible');
+            }
+        });
+    });
+});
+</script>
+
+{% endblock %}

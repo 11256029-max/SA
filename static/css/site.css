@@ -1,0 +1,130 @@
+/* site.css - Modernized visual tweaks for the library project */
+:root{
+    --bg: #F4F6F9;
+    --text:#0f1724;
+    --muted:#526075;
+    --primary:#1e3a8a;
+    --accent:#fb923c;
+    --glass: rgba(255,255,255,0.06);
+    --card-radius:12px;
+}
+
+/* Utility tweaks */
+.container-fluid { padding-left: 1rem; padding-right:1rem; }
+
+/* Navbar refinements */
+.navbar {
+    background: linear-gradient(90deg, rgba(7,18,32,0.55), rgba(10,25,45,0.55));
+    backdrop-filter: blur(6px) saturate(120%);
+}
+.navbar .nav-link{ color: rgba(255,255,255,0.92); }
+.navbar .nav-link:hover{ color: var(--accent); transform: translateY(-2px); }
+.navbar .navbar-brand{ color:#fff; }
+
+/* Sticky subtle shadow */
+.sticky-top { box-shadow: 0 6px 18px rgba(2,6,23,0.06); }
+
+/* Cards */
+.card{ border-radius: var(--card-radius); transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover{ transform: translateY(-6px); box-shadow: 0 20px 40px rgba(2,6,23,0.08); }
+.card .card-body{ padding:1.25rem; }
+
+/* Buttons */
+.btn-primary{ background: linear-gradient(180deg,var(--primary), #15306b); border: none; box-shadow:0 8px 20px rgba(30,58,138,0.12); border-radius:10px; padding:.7rem 1rem; }
+.btn-outline-light{ border-radius:10px; padding:.6rem 0.9rem; }
+.btn:focus{ box-shadow: 0 8px 24px rgba(30,58,138,0.12); }
+
+/* Carousel improvements */
+.home-carousel{ border-radius: 8px; overflow: hidden; }
+.home-carousel .carousel-bg{ transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.home-carousel .carousel-item.active .carousel-bg{ transform: scale(1.03); }
+.home-carousel .carousel-caption{ pointer-events:none; }
+.home-carousel .caption-box{ backdrop-filter: blur(4px); }
+
+/* Ensure carousel is above surrounding content and prevent inner lists from overflowing */
+.home-carousel{ position: relative; z-index: 50; }
+.home-carousel .carousel-caption{ z-index: 60; }
+.home-carousel .books-scroll-wrapper,
+.home-carousel .books-scroll { overflow: hidden; max-width: 100%; }
+.home-carousel .book-grid-item img { display: block; max-width: 100%; height: auto; }
+
+/* Hide default carousel indicators (if any) to avoid small square buttons */
+.home-carousel .carousel-indicators { display: none !important; }
+.home-carousel .carousel-indicators [data-bs-target] { display: none !important; }
+
+/* Caption typography */
+.home-carousel h1{ font-weight:800; letter-spacing:-0.4px; }
+.home-carousel p.lead{ opacity:.96; }
+
+/* Cards grid */
+.card-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:1.25rem; }
+
+/* Responsive spacings */
+.section { padding: 3.25rem 0; }
+.section--tight{ padding:1.25rem 0; }
+
+/* AOS helpers */
+[data-aos]{ opacity: 0; transform: translateY(8px); transition: all .6s ease; }
+[data-aos].aos-animate{ opacity:1; transform:none; }
+
+/* Footer subtle */
+footer{ background:#0b1020; color:#cbd5e1; padding:2.5rem 0; }
+
+/* Form refinements */
+.form-control{ border-radius: 10px; }
+
+/* ===== 熱門書籍：.scroll-wrapper + .page-grid 兩層結構 ===== */
+
+/* 外層滾動容器（備用樣式，HTML 已用內聯樣式覆蓋） */
+.scroll-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 0 12px 0;
+}
+
+/* 滾動條美化 */
+.scroll-wrapper::-webkit-scrollbar { height: 10px; }
+.scroll-wrapper::-webkit-scrollbar-track { background: #f5f5f5; border-radius: 10px; }
+.scroll-wrapper::-webkit-scrollbar-thumb { background: rgba(30, 58, 138, 0.35); border-radius: 10px; }
+.scroll-wrapper::-webkit-scrollbar-thumb:hover { background: rgba(30, 58, 138, 0.6); }
+.scroll-wrapper { scrollbar-width: thin; scrollbar-color: rgba(30, 58, 138, 0.35) #f5f5f5; }
+
+/* 內層頁面網格（備用樣式，HTML 已用內聯樣式覆蓋） */
+.page-grid {
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 15px;
+    padding: 0.5rem;
+    box-sizing: border-box;
+}
+
+/* 書籍卡片項目 */
+.page-grid .book-grid-item {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .page-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, auto);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-grid {
+        grid-template-columns: repeat(1, 1fr);
+        grid-template-rows: repeat(6, auto);
+        gap: 10px;
+    }
+}

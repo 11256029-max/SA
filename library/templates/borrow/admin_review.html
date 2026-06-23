@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>借書申請審核</h2>
+  <div class="table-responsive mt-3">
+    <table class="table table-striped">
+      <thead class="thead-light">
+        <tr>
+          <th scope="col">申請人</th>
+          <th scope="col">書名</th>
+          <th scope="col">申請日期</th>
+          <th scope="col">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in pending_requests %}
+        <tr>
+          <td>{{ req.member.user.get_full_name|default:request.user.username }}<br><small>{{ req.member.user.email }}</small></td>
+          <td>{{ req.book.title }}</td>
+          <td>{{ req.borrow_date|date:"Y-m-d H:i" }}</td>
+          <td>
+            <div class="d-flex">
+              <form method="post" action="{% url 'library:approve_borrow' req.pk %}" style="margin-right:8px;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-success">同意</button>
+              </form>
+
+              <form method="post" action="{% url 'library:reject_borrow' req.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-danger">拒絕</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center">目前沒有待審核的借書申請。</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
